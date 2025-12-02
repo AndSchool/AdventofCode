@@ -4,17 +4,46 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class AdventTemplate {
+    //rename day2 title to day1
     public static void main(String[] args) {
 
-        // get a list of Strings from the data file we created
+        // Day 2 data parsing set up
         ArrayList<String> fileData = getFileData("src/data");
+        ArrayList<Long> productIDs = new ArrayList<Long>();
+        for (String s : fileData.get(0).split(",")) {
+            long first = Long.parseLong(s.split("-")[0]);
+            long second = Long.parseLong(s.split("-")[1]);
+            for (long i = first; i <= second; i++) {
+                productIDs.add(i);
+            }
+        }
+        // Day 2 data parsing set up complete
+        // "productIDs" is a list of "long" variables that make up each product ID from the file
 
-        // go through the list line by line
-        for (int i = 0; i < fileData.size(); i++) {
-            String current = fileData.get(i);
-            System.out.println("Processing line: " + current);
+        long partOneAnswer = 0;
+
+        for (Long p : productIDs) {
+            if (isValidProductID(p)) {
+                partOneAnswer += p;
+            }
+
+        }
+
+        System.out.println("Part one answer: " + partOneAnswer);
+    }
+
+    public static boolean isValidProductID(long productID) {
+        String pID = productID + "";
+        int half = (int)((pID.length()+1) / 2);
+        if (pID.substring(0,half)==pID.substring(half,pID.length())){
+            return false;
+        }
+        else{
+            return true;
         }
     }
+
+
 
     public static ArrayList<String> getFileData(String fileName) {
         ArrayList<String> fileData = new ArrayList<String>();
